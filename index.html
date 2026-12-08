@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blox Fruits · Diario de Navegación</title>
-<meta name="claude:search" content="Diario de navegación pirata para Blox Fruits con estética de One Piece: Log Pose con tu nivel, carteles WANTED de islas y jefes, mapas de los tres mares, hitos y desbloqueos por nivel, checklists para cambiar de mar, stock de frutas con API y cofre de frutas por rareza.">
+<meta name="claude:search" content="Diario de navegación pirata para Blox Fruits con estética de One Piece: Log Pose con tu nivel, carteles WANTED de islas y jefes, mapas de los tres mares, hitos y desbloqueos por nivel, checklists para cambiar de mar, relojes de stock de frutas con accesos a rastreadores y cofre de frutas por rareza.">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Pirata+One&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
@@ -46,9 +46,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 .av{border-color:var(--gold);box-shadow:0 0 0 3px #d4af37,0 0 24px #d4af37aa}.lk{opacity:.55;filter:grayscale(.5)}
 .bn{background:linear-gradient(90deg,var(--red),#7f1d1d);color:#fff;border:3px double var(--gold);border-radius:8px;padding:.8rem 1rem;box-shadow:0 0 22px #b91c1c99}
 .board{padding:1rem;border-radius:10px}
-.nt{position:relative;padding:.8rem .5rem .6rem;text-align:center;border-top:6px solid var(--c)}
-.nt::before{content:"";position:absolute;top:-10px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--red));box-shadow:0 2px 3px #0008}
-.nt:nth-child(odd){transform:rotate(-1.2deg)}.nt:nth-child(even){transform:rotate(1deg)}
 .ck{width:170px;height:170px;border-radius:50%;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--pa);color:var(--br);border:8px solid var(--gold);box-shadow:0 0 0 5px var(--wood),0 6px 16px #000a}
 .ck b{font:400 1.7rem "Pirata One",serif}
 .warn{animation:gl 1.2s infinite}
@@ -70,9 +67,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 @media(prefers-reduced-motion:reduce){.bnc,.rg,.wv,.cd{animation:none}}
 .fl{position:absolute;left:0;right:0;top:100%;z-index:20;max-height:230px;overflow-y:auto;background:var(--pa);border:2px solid var(--br);border-radius:6px;box-shadow:0 8px 18px #000a}
 .fl button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;padding:.45rem .7rem;border:0;border-bottom:1px solid #2b1b1222;background:none;color:var(--br);font-weight:800;cursor:pointer;text-align:left}.fl button:hover{background:#d4af3744}
-.spin{width:28px;height:28px;margin:10px auto 0;border:3px solid #2b1b1233;border-top-color:var(--red);border-radius:50%;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.cur,.warn,.spin,.nd{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.cur,.warn,.nd{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -123,9 +118,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
    <div class="text-center"><div class="ck" id="cM"><b id="tM">--:--:--</b><span class="text-xs">Stock Mirage · 2 h</span><span class="text-xs">Reinicio <b id="hM" style="font:800 .75rem Outfit"></b></span></div><div class="text-xs mt-2 mu">Advanced Dealer</div></div>
   </div>
  </div>
- <div class="flex flex-wrap items-center gap-3 mt-5"><h3 class="ttl text-2xl mr-auto" style="color:var(--gold)">Anuncios del tablón</h3><button class="btn" id="rf">↻ Actualizar Stock</button></div>
- <div id="st" class="mt-4"></div>
- <div class="flex flex-wrap gap-2 mt-5"><a class="btn" href="https://fruityblox.com/stock" target="_blank" rel="noopener">FruityBlox</a><a class="btn" href="https://bloxfruitsvalues.com/stock" target="_blank" rel="noopener">BloxFruitsValues</a><a class="btn" href="https://gamersberg.com/blox-fruits/stock" target="_blank" rel="noopener">Gamersberg</a></div>
+  <div class="mt-5"><h3 class="ttl text-2xl mb-3" style="color:var(--gold)">Anuncios del tablón</h3>
+  <div class="grid sm:grid-cols-3 gap-4">
+   <div class="pa p-4 text-center flex flex-col"><div class="wt" style="font-size:1.1rem">WANTED</div><div class="ttl text-3xl">FruityBlox</div><div class="text-sm mu mt-1 mb-3">Stock Normal y Mirage actualizado en vivo</div><a class="btn mt-auto" href="https://fruityblox.com/stock" target="_blank" rel="noopener">Ver Stock →</a></div>
+   <div class="pa p-4 text-center flex flex-col"><div class="wt" style="font-size:1.1rem">WANTED</div><div class="ttl text-3xl">BloxFruitsValues</div><div class="text-sm mu mt-1 mb-3">Stock actual y valores de tradeo</div><a class="btn mt-auto" href="https://bloxfruitsvalues.com/stock" target="_blank" rel="noopener">Ver Stock →</a></div>
+   <div class="pa p-4 text-center flex flex-col"><div class="wt" style="font-size:1.1rem">WANTED</div><div class="ttl text-3xl">Gamersberg</div><div class="text-sm mu mt-1 mb-3">Monitor de frutas en tienda</div><a class="btn mt-auto" href="https://gamersberg.com/blox-fruits/stock" target="_blank" rel="noopener">Ver Stock →</a></div>
+  </div>
+ </div>
 </section>
 
 <section id="inv" class="sec">
@@ -214,16 +213,15 @@ const CL=[
 {k:"s2",t:"Pase al Second Sea · Nivel 700",s:["Llegar a nivel 700.","Hablar con Military Detective en Prison y obtener la llave.","Ir a la Ability Cave en Frozen Village, abrir la puerta y derrotar al Ice Admiral.","Volver con Military Detective y hablar con Experienced Captain en Middle Town."]},
 {k:"s3",t:"Pase al Third Sea · Nivel 1.500",s:["Llegar a nivel 1.500.","Completar misión de Bartilo (desde nivel 850: 50 Swan Pirates, jefe Jeremy y puzle del Colosseum).","Entregar una fruta física de al menos $1.000.000 a Trevor y derrotar a Don Swan.","Hablar con King Red Head y bajarle la vida a la mitad a rip_indra.","Hablar con Mr. Captain en el muelle de Kingdom of Rose."]}];
 const FR={"Común":["#6b7280","Rocket,Spin,Blade,Spring,Bomb,Smoke,Spike"],"Poco común":["#22c55e","Flame,Ice,Sand,Dark,Eagle,Diamond"],"Rara":["#38bdf8","Light,Rubber,Ghost,Magma"],"Legendaria":["#c084fc","Quake,Buddha,Love,Creation,Spider,Sound,Phoenix,Portal,Lightning,Pain,Blizzard"],"Mítica":["#ef4444","Gravity,Mammoth,T-Rex,Dough,Shadow,Venom,Gas,Spirit,Yeti,Tiger,Magnet,Kitsune,Control,Dragon"]};
-const API="/.netlify/functions/stock";
 const KEY="bloxhub.v2";
-let S={lvl:"",ck:{},inv:{},hm:{},log:[],gachaEnd:0};
+let S={lvl:"",ck:{},inv:{},hm:{},log:[],gachaEnd:0,ms:{}};
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 if(!Array.isArray(S.log))S.log=[];
 {const old=Object.keys(S.inv||{}).filter(k=>S.inv[k]);if(old.length){old.forEach(n=>S.log.push({id:"m"+n,n,how:"",type:"",ts:0}));S.inv={}}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id),f=n=>n.toLocaleString("es-CL");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let curSea=0,view=matchMedia("(min-width:768px)").matches?"map":"cards",flt="Todas",hf=-1,loaded=false;
+let curSea=0,view=matchMedia("(min-width:768px)").matches?"map":"cards",flt="Todas",hf=-1;
 const seaOf=l=>l<700?0:l<1500?1:2;
 const idxOf=(s,l)=>{let k=0;SEAS[s].I.forEach((x,i)=>{if(l>=x[1])k=i});return k};
 const pos=()=>{const l=parseInt(S.lvl);return l>=1&&l<=3000?l:null};
@@ -231,7 +229,7 @@ const bosses=b=>b==="—"?"":b.split(/ \/ |, /).map(x=>`<span class="pill">${esc
 
 function go(t){document.querySelectorAll(".tb").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
  document.querySelectorAll(".sec").forEach(x=>x.classList.toggle("on",x.id===t));
- if(t==="stk"&&!loaded)load();scrollTo(0,0)}
+ scrollTo(0,0)}
 $("nav").onclick=e=>{const b=e.target.closest("[data-t]");if(b)go(b.dataset.t)};
 
 function renderRes(){
@@ -245,7 +243,7 @@ function renderRes(){
  el.innerHTML=`<div class="pa p-5"><div class="wt">WANTED</div><div class="text-center"><span class="pill" style="--c:${sea.c}">${sea.n}</span><div class="ttl text-4xl my-1">${esc(is[0])}</div><div class="mu text-sm">${esc(is[4])}</div></div>${bs}
  <div class="ttl text-center text-3xl mt-3" style="color:var(--red)">Nv. ${f(is[1])} – ${f(is[2])}</div>
  <div class="bar mt-2"><i style="width:${pr}%"></i></div>
- <div class="grid sm:grid-cols-2 gap-1 mt-3 text-sm"><div>${nx?`Siguiente isla: <b>${esc(nx[0])}</b> en <b>${f(Math.max(0,nx[1]-l))}</b> niveles`:"Última isla de este mar"}</div><div>${sl}</div></div></div>`;
+ <div class="grid sm:grid-cols-2 gap-1 mt-3 text-sm"><div>${nx?`Siguiente isla: <b>${esc(nx[0])}</b> en <b>${f(Math.max(0,nx[1]-l))}</b> niveles`:"Última isla de este mar"}</div><div>${sl}</div></div>${msHtml(is[0])}</div>`;
 }
 function banner(){
  const l=pos(),b=$("bn");if(!l){b.style.display="none";return}
@@ -265,7 +263,7 @@ function drawView(){
   vw.innerHTML=`<div class="grid gap-4" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">`+sea.I.map((x,i)=>`<div class="pa p-3 ${i==cur?"cur":""}"><div class="wt" style="font-size:1.1rem">WANTED</div>
    <div class="ttl text-2xl text-center">${esc(x[0])}</div>${i==cur?`<div class="text-center"><span class="pill">📍 Estás aquí</span></div>`:""}
    <div class="text-center mt-1">${bosses(x[3])}</div><div class="text-sm text-center mu mt-1">${esc(x[4])}</div>
-   <div class="ttl text-center text-xl mt-2" style="color:var(--red)">Nv. ${f(x[1])} – ${f(x[2])}</div></div>`).join("")+"</div>";
+   <div class="ttl text-center text-xl mt-2" style="color:var(--red)">Nv. ${f(x[1])} – ${f(x[2])}</div>${msHtml(x[0])}</div>`).join("")+"</div>";
  }else{
   vw.innerHTML=navMap(sea,cur)+`<div id="dt"></div>`;
  }
@@ -291,7 +289,7 @@ function navMap(sea,cur){
  const P=sea.I.map((x,i)=>{const r=Math.floor(i/per),k=i%per,m=per>1?780/(per-1):0;return[110+(r%2?per-1-k:k)*m,[175,360,535][r]+((i*37)%24-12)]});
  let d=`M${P[0][0]} ${P[0][1]}`;
  for(let i=1;i<n;i++){const a=P[i-1],b=P[i],mx=(a[0]+b[0])/2;d+=`C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`}
- const cl=[[20,22,150,.95],[30,552,170,.9],[420,12,110,.85],[850,555,150,.95],[890,250,100,.8],[0,300,90,.8]].map(([x,y,w,o])=>`<use href="#cl" class="cd" x="${x}" y="${y}" width="${w}" height="${w/2}" opacity="${o}"/>`).join("");
+ const cl=[[20,22,150,.95],[30,552,170,.9],[420,12,110,.85],[850,555,150,.95],[890,250,100,.8],[0,300,90,.8]].map(([x,y,w,o])=>`<use href="#cloud" class="cd" x="${x}" y="${y}" width="${w}" height="${w/2}" opacity="${o}"/>`).join("");
  const isl=sea.I.map((x,i)=>{
   const t=TY[x[0]]||"palm",on=t!=="sky"&&t!=="ship",w=Math.max(x[0].length*7.4,92)+18,c=i==cur;
   return `<g class="isl" data-i="${i}" tabindex="0" role="button" aria-label="${esc(x[0])}, nivel ${x[1]} a ${x[2]}" transform="translate(${P[i][0]},${P[i][1]})">
@@ -304,7 +302,7 @@ function navMap(sea,cur){
 <linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e88e5"/><stop offset="1" stop-color="#1565c0"/></linearGradient>
 <pattern id="gr" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#fff" stroke-opacity=".12"/></pattern>
 <pattern id="wv" width="80" height="26" patternUnits="userSpaceOnUse"><path d="M0 13Q20 3 40 13T80 13" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/></pattern>
-<symbol id="cl" viewBox="0 0 120 60"><g fill="#fff"><ellipse cx="35" cy="38" rx="30" ry="18"/><ellipse cx="62" cy="26" rx="28" ry="22"/><ellipse cx="88" cy="38" rx="28" ry="17"/><rect x="35" y="38" width="55" height="17" rx="8"/></g></symbol></defs>
+<symbol id="cloud" viewBox="0 0 120 60"><g fill="#fff"><ellipse cx="35" cy="38" rx="30" ry="18"/><ellipse cx="62" cy="26" rx="28" ry="22"/><ellipse cx="88" cy="38" rx="28" ry="17"/><rect x="35" y="38" width="55" height="17" rx="8"/></g></symbol></defs>
 <rect width="1000" height="640" fill="url(#oc)"/><rect width="1000" height="640" fill="url(#gr)"/>
 <rect class="wv" x="-80" width="1160" height="640" fill="url(#wv)"/><g transform="translate(0,13)"><rect class="wv w2" x="-80" width="1160" height="640" fill="url(#wv)" opacity=".6"/></g>
 <rect x="4" y="4" width="992" height="632" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
@@ -313,10 +311,35 @@ ${cl}
 <g transform="translate(925,72)" opacity=".95"><circle r="36" fill="none" stroke="#fff" stroke-width="2"/><circle r="26" fill="none" stroke="#fff" stroke-dasharray="3 4"/><path d="M0 -34L6 -6L34 0L6 6L0 34L-6 6L-34 0L-6 -6Z" fill="#fff"/><path d="M0 -22L4 -4L22 0L4 4L0 22L-4 4L-22 0L-4 -4Z" fill="#fff" opacity=".6" transform="rotate(45)"/><text y="-42" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">N</text></g>
 <path d="${d}" fill="none" stroke="#fde68a" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" opacity=".85"/>
 ${isl}</svg></div>`}
+const MS={
+"Jungle":["Puzle de las antorchas/botones y derrotar a Shanks para la espada Saber (Nv. 200+).","Tirar fruta en el Blox Fruit Gacha."],
+"Pirate Village":["Comprar el estilo de pelea Dark Step (opcional)."],
+"Frozen Village":["Comprar Air Jump, Aura (Haki) y Flash Step en la Ability Cave.","Derrotar al Ice Admiral (Nv. 700, paso al Second Sea)."],
+"Prison":["Hablar con Military Detective para conseguir la llave del Second Sea (Nv. 700)."],
+"Underwater City":["Comprar el estilo de pelea Water Kung Fu (clave para farmear y luego subir a Sharkman Karate)."],
+"Upper Skylands":["Comprar Instinct (Haki de Observación) en el templo (Nv. 300+, $750.000)."],
+"Kingdom of Rose":["Misión de Bartilo en el Café (Nv. 850+).","Entregar fruta de $1M+ a Trevor y vencer a Don Swan.","Sacar Raza V3 con Arowe (Nv. 1.000+).","Pelear contra rip_indra y hablar con Mr. Captain (Nv. 1.500, paso al Third Sea)."],
+"Green Zone":["Conseguir Raza V2 con el Alchemist (Nv. 850+, 3 flores)."],
+"Hot and Cold":["Hacer Raids en el laboratorio para despertar frutas (prioridad: Buddha o Magma)."],
+"Cursed Ship":["Farmear Ectoplasm para desbloquear la Raza Ghoul y la Ghoul Mask."],
+"Ice Castle":["Derrotar al Awakened Ice Admiral para conseguir la llave oculta de la espada Rengoku."],
+"Forgotten Island":["Desbloquear Sharkman Karate (Water Kung Fu maestría 400 + Water Key del Tide Keeper)."],
+"Hydra Island":["Puzle de antorchas para conseguir la espada Tushita (Nv. 2.000+, durante raid de rip_indra)."],
+"Great Tree":["Templo del Tiempo para hacer los Trials de Raza V4."],
+"Floating Turtle":["Conseguir Instinct V2 con Hungry Man (Nv. 1.800+).","Completar la misión de la Cursed Dual Katana (CDK) (Nv. 2.200+).","Desbloquear Godhuman."],
+"Haunted Castle":["Intercambiar Bones con Death King y hacer el puzle de la Soul Guitar (Nv. 2.300+, luna llena)."],
+"Cake Land":["Invocar a Cake Prince / Dough King (para conseguir el Mirror Fractal de Raza V4)."],
+"Tiki Outpost":["Derrotar a Tyrant of the Skies (desbloquea Submerged Island).","Salir a cazar al Leviathan."]};
+function msHtml(nm){const a=MS[nm];
+ if(!a)return `<div class="text-sm mu mt-2">Solo farmeo de nivel / misiones normales.</div>`;
+ return `<div class="mt-2"><div class="font-bold text-sm">Misiones y desbloqueos</div>`+a.map((t,i)=>{const k=nm+"|"+i,d=!!S.ms[k];
+  return `<label class="flex gap-2 items-start py-1 cursor-pointer text-sm"><input type="checkbox" class="chk" data-m="${esc(k)}" ${d?"checked":""}><span style="${d?"opacity:.55;text-decoration:line-through":""}">${esc(t)}</span></label>`}).join("")+"</div>"}
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.m;if(!k)return;S.ms[k]=e.target.checked;save();
+ document.querySelectorAll("input[data-m]").forEach(i=>{if(i.dataset.m===k){i.checked=e.target.checked;i.nextElementSibling.style.cssText=e.target.checked?"opacity:.55;text-decoration:line-through":""}})});
 function pick(e){
  const p=e.target.closest(".isl");if(!p)return;const x=SEAS[curSea].I[+p.dataset.i];
  const ms=HM.filter(h=>h[3]&&h[3].includes(x[0])).map(h=>`<div class="text-sm mt-2"><b>📜 ${esc(h[4])}</b> (Nv. ${f(h[2])}+): ${esc(h[5])}</div>`).join("");
- $("dt").innerHTML=`<div class="pa p-3 mt-3 max-w-md mx-auto"><div class="wt" style="font-size:1.1rem">WANTED</div><div class="ttl text-2xl text-center">${esc(x[0])}</div><div class="text-center">${bosses(x[3])}</div><div class="text-sm text-center mu">${esc(x[4])}</div>${ms}<div class="ttl text-center text-xl mt-1" style="color:var(--red)">Nv. ${f(x[1])} – ${f(x[2])}</div></div>`;
+ $("dt").innerHTML=`<div class="pa p-3 mt-3 max-w-md mx-auto"><div class="wt" style="font-size:1.1rem">WANTED</div><div class="ttl text-2xl text-center">${esc(x[0])}</div><div class="text-center">${bosses(x[3])}</div><div class="text-sm text-center mu">${esc(x[4])}</div>${msHtml(x[0])}<div class="ttl text-center text-xl mt-1" style="color:var(--red)">Nv. ${f(x[1])} – ${f(x[2])}</div></div>`;
 }
 $("vw").onclick=pick;
 $("vw").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}};
@@ -364,30 +387,7 @@ function tick(){
 }
 setInterval(tick,1000);tick();
 
-/* Stock por API */
-const RM={};Object.entries(FR).forEach(([r,[c,l]])=>l.split(",").forEach(n=>RM[n.toLowerCase()]=c));
-const RE={common:"#6b7280",uncommon:"#22c55e",rare:"#38bdf8",legendary:"#c084fc",mythical:"#ef4444"};
-function parse(d){d=d&&d.data?d.data:d;const g=[],add=(t,a)=>{if(Array.isArray(a)&&a.length)g.push([t,a])};
- if(Array.isArray(d))add("Stock actual",d);
- else if(d&&typeof d==="object")for(const k in d){const v=d[k];if(Array.isArray(v))add(k,v);else if(v&&typeof v==="object")for(const k2 in v)add(k+" · "+k2,v[k2])}
- return g}
-function notice(it){
- const o=typeof it==="object"&&it?it:{name:it},n=o.name||o.fruit||o.Name||o.fruitName||"?",r=String(o.rarity||o.Rarity||"").toLowerCase();
- const c=RM[String(n).toLowerCase()]||RE[r]||"#6b7280",p=o.price??o.Price??o.value??o.beli;
- return `<div class="pa nt" style="--c:${c}"><div class="ttl text-2xl">${esc(n)}</div>${r?`<span class="pill" style="--c:${c}">${esc(r)}</span>`:""}<div class="ttl text-xl mt-1" style="color:var(--red)">${p!=null?"฿ "+(typeof p==="number"?f(p):esc(p)):"Precio no informado"}</div></div>`}
-async function load(){
- const b=$("rf"),box=$("st");b.disabled=true;
- box.innerHTML=`<div class="pa p-6 text-center">Conectando al servidor de stock...<div class="spin"></div><div class="text-xs mt-2 mu">El servidor gratuito puede tardar hasta un minuto en despertar.</div></div>`;
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
- try{
-  const r=await fetch(API,{signal:ac.signal});if(!r.ok)throw 0;
-  const gs=parse(await r.json());if(!gs.length)throw 0;loaded=true;
-  box.innerHTML=`<div class="wood board">`+gs.map(([t,a])=>`<h3 class="ttl text-xl mt-2 mb-3" style="color:var(--gold)">${esc(t)}</h3><div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 pt-2">${a.map(notice).join("")}</div>`).join("")+`<p class="text-xs mt-4 mu">Actualizado ${new Date().toLocaleTimeString("es-CL")}</p></div>`;
- }catch(e){
-  box.innerHTML=`<div class="pa p-6"><div class="wt">AVISO</div><b>No se pudo conectar con el servidor de stock.</b><p class="mt-2 text-sm">Esta vista previa bloquea las conexiones externas, y el servidor gratuito puede estar dormido. La conexión automática funciona al abrir el archivo en tu navegador o al subirlo a Netlify. Mientras tanto, mira el stock directamente aquí:</p><div class="flex flex-wrap gap-2 mt-3"><a class="btn" href="https://fruityblox.com/stock" target="_blank" rel="noopener">Abrir FruityBlox</a><a class="btn" href="https://bloxfruitsvalues.com/stock" target="_blank" rel="noopener">Abrir BloxFruitsValues</a></div></div>`;
- }finally{clearTimeout(to);b.disabled=false}
-}
-$("rf").onclick=load;
+
 
 /* Bitácora / Cofre */
 const ALL=Object.entries(FR).flatMap(([r,[c,l]])=>l.split(",").map(n=>({n,r,c})));
@@ -428,12 +428,12 @@ $("iw").onclick=e=>{const r=e.target.closest("[data-r]");if(r){flt=r.dataset.r;d
 
 /* Respaldo JSON */
 function refreshAll(){const l=pos();if(l)curSea=seaOf(l);$("lv").value=S.lvl;renderRes();banner();drawSeas();drawView();drawHits();drawCL();drawInv()}
-$("je").onclick=()=>{const j=JSON.stringify({app:"bloxhub",v:3,exportado:new Date().toISOString(),lvl:S.lvl,ck:S.ck,hm:S.hm,log:S.log,gachaEnd:S.gachaEnd||0},null,1);$("jx").value=j;
+$("je").onclick=()=>{const j=JSON.stringify({app:"bloxhub",v:3,exportado:new Date().toISOString(),lvl:S.lvl,ck:S.ck,hm:S.hm,log:S.log,gachaEnd:S.gachaEnd||0,ms:S.ms},null,1);$("jx").value=j;
  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download="blox-fruits-respaldo.json";a.click()}catch(e){}
  $("jm").textContent="Respaldo generado. Si no se descargó el archivo, copia el texto del cuadro."};
 function imp(t){try{const d=JSON.parse(t);if(!d||typeof d!=="object"||!Array.isArray(d.log))throw 0;
  S.log=d.log.filter(e=>e&&typeof e.n==="string").map(e=>({id:String(e.id||Math.random().toString(36).slice(2)),n:e.n.slice(0,40),how:String(e.how||"").slice(0,40),type:String(e.type||"").slice(0,20),ts:Number(e.ts)||0}));
- if(d.ck&&typeof d.ck==="object")S.ck=d.ck;if(d.hm&&typeof d.hm==="object")S.hm=d.hm;S.gachaEnd=Number(d.gachaEnd)>0?Number(d.gachaEnd):0;
+ if(d.ck&&typeof d.ck==="object")S.ck=d.ck;if(d.hm&&typeof d.hm==="object")S.hm=d.hm;S.gachaEnd=Number(d.gachaEnd)>0?Number(d.gachaEnd):0;if(d.ms&&typeof d.ms==="object")S.ms=d.ms;
  if(d.lvl!==undefined){const v=parseInt(d.lvl);S.lvl=v>=1&&v<=3000?v:""}
  save();refreshAll();$("jm").textContent="Respaldo importado: reemplazó tus datos actuales."}catch(e){$("jm").textContent="Respaldo no válido: debe ser un JSON exportado por esta app."}}
 $("jif").onclick=()=>$("jf").click();
